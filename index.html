@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Mwangi &amp; Wanjiku Advocates — Law Firm in Upper Hill, Nairobi</title>
+<meta name="description" content="Demo website for a Nairobi law firm: corporate law, conveyancing, family & succession, and litigation. Advocates of the High Court of Kenya, Upper Hill, Nairobi." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0d1b2a; --navy-2:#122639; --navy-3:#1b3653;
+    --gold:#c19a3d; --gold-2:#a8822e; --gold-soft:#f3e8cf;
+    --paper:#faf8f3; --surface:#ffffff; --surface-2:#f1ede3;
+    --ink:#1c2733; --ink-2:#4a5a6a; --line:#e2ddd0;
+    --header-bg:#0d1b2a;
+    --shadow:0 18px 40px rgba(13,27,42,.14);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0a141f; --surface:#101e2e; --surface-2:#16283c;
+      --ink:#eef2f5; --ink-2:#b3c0cd; --line:#24384e;
+      --gold-soft:#2a2415; --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px}
+  h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;line-height:1.15;margin:0;color:var(--ink)}
+  p{margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold-2)}
+  .kicker::before{content:"";width:34px;height:2px;background:var(--gold)}
+  .section{padding:84px 0}
+  .section-head{max-width:680px;margin-bottom:42px}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .section-head.center .kicker::after{content:"";width:34px;height:2px;background:var(--gold)}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:12px 0 12px}
+  .section-head p{color:var(--ink-2);font-size:1.06rem}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#131313}
+  .btn-gold:hover{background:var(--gold-2);color:#fff}
+  .btn-outline{border-color:rgba(255,255,255,.75);color:#fff;background:transparent}
+  .btn-outline:hover{background:rgba(255,255,255,.12)}
+  .btn-navy{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-navy{background:var(--gold);color:#131313} }
+  .btn-navy:hover{opacity:.88}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:#d7e0e8;font-size:.88rem}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+  .topbar a{color:#fff;text-decoration:none;font-weight:600}
+  .topbar .tb{display:inline-flex;gap:8px;align-items:center}
+  .topbar svg{width:15px;height:15px;stroke:var(--gold);flex:none}
+
+  /* Header */
+  header.site{position:sticky;top:0;z-index:50;background:var(--header-bg);box-shadow:0 2px 18px rgba(0,0,0,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+  .brand .mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:none}
+  .brand .mark svg{width:24px;height:24px;stroke:var(--gold)}
+  .brand b{font-family:"Playfair Display",serif;font-size:1.28rem;letter-spacing:.01em;display:block;line-height:1.1}
+  .brand span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .links{display:flex;gap:28px;align-items:center}
+  .links a{color:#e8edf1;text-decoration:none;font-weight:600;font-size:.98rem}
+  .links a:hover{color:var(--gold)}
+  .links .btn{padding:11px 20px}
+  .burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;width:44px;height:44px;cursor:pointer;place-items:center}
+  .burger svg{width:22px;height:22px;stroke:#fff}
+  .mobile-menu{display:none;background:var(--navy-2);padding:6px 0 16px}
+  .mobile-menu a{display:block;color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-top:1px solid rgba(255,255,255,.08)}
+  .mobile-menu.open{display:block}
+
+  /* Hero */
+  .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,19,32,.93) 0%,rgba(9,19,32,.78) 46%,rgba(9,19,32,.28) 78%,rgba(9,19,32,.15) 100%)}
+  .hero-inner{position:relative;padding:96px 0 120px;max-width:640px}
+  .hero .kicker{color:var(--gold)}
+  .hero h1{color:#fff;font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:800;margin:16px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{font-size:1.18rem;color:#dde6ee;max-width:34rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 34px}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.95rem;color:#cdd9e3}
+  .hero-proof b{color:#fff}
+  .hero-proof .hp{display:inline-flex;gap:8px;align-items:center}
+  .hero-proof svg{width:17px;height:17px;stroke:var(--gold);flex:none}
+
+  /* Pillars */
+  .pillars{margin-top:-64px;position:relative;z-index:5}
+  .pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pillar{background:var(--surface);border-top:4px solid var(--gold);border-radius:10px;padding:26px 22px;box-shadow:var(--shadow)}
+  .pillar svg{width:34px;height:34px;stroke:var(--gold-2);margin-bottom:12px}
+  .pillar h3{font-size:1.14rem;margin-bottom:7px}
+  .pillar p{color:var(--ink-2);font-size:.95rem}
+  .pillar a{display:inline-block;margin-top:10px;font-weight:700;color:var(--gold-2);text-decoration:none;font-size:.94rem}
+  .pillar a:hover{text-decoration:underline}
+
+  /* Welcome / about */
+  .about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:54px;align-items:center}
+  .about-photo{position:relative}
+  .about-photo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3.4;object-fit:cover;width:100%}
+  .exp-badge{position:absolute;right:-14px;bottom:26px;background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px;text-align:center;box-shadow:var(--shadow);border-bottom:4px solid var(--gold)}
+  .exp-badge b{font-family:"Playfair Display",serif;font-size:2rem;display:block;line-height:1;color:var(--gold)}
+  .exp-badge span{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .about-copy h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:12px 0 14px}
+  .about-copy>p{color:var(--ink-2);margin-bottom:16px}
+  .checklist{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:12px}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .checklist svg{width:21px;height:21px;stroke:var(--gold-2);flex:none;margin-top:3px}
+  .sign-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .sign-row .who b{display:block;font-family:"Playfair Display",serif;font-size:1.08rem}
+  .sign-row .who span{color:var(--ink-2);font-size:.92rem}
+
+  /* Stats band */
+  .stats{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .stats::before{content:"§";position:absolute;right:2%;top:50%;transform:translateY(-50%);font-family:"Playfair Display",serif;font-size:16rem;color:rgba(255,255,255,.045);line-height:1}
+  .stats .wrap{padding-top:58px;padding-bottom:58px}
+  .stats h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);max-width:620px}
+  .stats h2 em{font-style:normal;color:var(--gold)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:36px}
+  .stat b{font-family:"Playfair Display",serif;font-size:2.6rem;color:var(--gold);display:block;line-height:1.05}
+  .stat span{color:#c8d4df;font-weight:600;font-size:.97rem}
+  .stat{border-left:3px solid rgba(193,154,61,.5);padding-left:18px}
+
+  /* Practice areas */
+  .areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .area{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .18s ease,box-shadow .18s ease}
+  .area:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .area .ic{width:54px;height:54px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;margin-bottom:16px}
+  .area .ic svg{width:27px;height:27px;stroke:var(--gold-2)}
+  .area h3{font-size:1.16rem;margin-bottom:8px}
+  .area p{color:var(--ink-2);font-size:.96rem;margin-bottom:12px}
+  .area a{font-weight:700;color:var(--gold-2);text-decoration:none;font-size:.94rem}
+  .area a:hover{text-decoration:underline}
+  .fees-note{margin-top:30px;background:var(--surface-2);border:1px dashed var(--gold-2);border-radius:var(--radius);padding:22px 26px;display:flex;gap:16px;align-items:flex-start}
+  .fees-note svg{width:26px;height:26px;stroke:var(--gold-2);flex:none;margin-top:2px}
+  .fees-note p{color:var(--ink-2)}
+  .fees-note b{color:var(--ink)}
+
+  /* FAQ + consultation */
+  .faq-sec{background:var(--surface-2)}
+  @media (prefers-color-scheme: dark){ .faq-sec{background:var(--navy-2)} }
+  .faq-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .faq-q{width:100%;background:none;border:0;text-align:left;padding:18px 20px;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--ink)}
+  .faq-q svg{width:19px;height:19px;stroke:var(--gold-2);flex:none;transition:transform .2s ease}
+  .faq-item.open .faq-q svg{transform:rotate(180deg)}
+  .faq-a{display:none;padding:0 20px 18px;color:var(--ink-2)}
+  .faq-item.open .faq-a{display:block}
+  .consult{background:var(--navy);color:#fff;border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow)}
+  .consult h3{color:#fff;font-size:1.55rem;margin-bottom:8px}
+  .consult>p{color:#c8d4df;margin-bottom:20px;font-size:.98rem}
+  .consult label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+  .consult input,.consult select,.consult textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #33506e;background:#0a1726;color:#fff;font:inherit;font-size:1rem}
+  .consult input::placeholder,.consult textarea::placeholder{color:#7e93a8}
+  .consult .btn{width:100%;justify-content:center;margin-top:20px}
+  .consult .fine{font-size:.85rem;color:#93a7ba;margin-top:12px;text-align:center}
+  .form-ok{display:none;background:#173d2a;border:1px solid #2f7a52;color:#c9f0da;border-radius:8px;padding:14px 16px;margin-top:16px;font-size:.96rem}
+  .form-ok.show{display:block}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .member{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;padding-bottom:22px}
+  .member img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 18%}
+  .member img.crop-hero{object-position:84% 20%}
+  .member h3{font-size:1.2rem;margin:18px 14px 2px}
+  .member .role{color:var(--gold-2);font-weight:700;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase}
+  .member p{color:var(--ink-2);font-size:.93rem;padding:10px 18px 0}
+
+  /* Testimonials */
+  .testi{background:var(--navy);color:#fff}
+  .testi h2{color:#fff}
+  .testi .section-head p{color:#b9c8d6}
+  .testi .kicker{color:var(--gold)}
+  .slider{max-width:820px;margin:0 auto;text-align:center;position:relative}
+  .slide{display:none}
+  .slide.active{display:block}
+  .slide blockquote{font-family:"Playfair Display",serif;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.45;margin:0 0 22px;font-weight:500}
+  .slide .stars{color:var(--gold);letter-spacing:4px;font-size:1.05rem;margin-bottom:16px}
+  .slide .who b{display:block;font-size:1.05rem}
+  .slide .who span{color:#a9bccf;font-size:.93rem}
+  .slider-nav{display:flex;gap:12px;justify-content:center;margin-top:28px}
+  .slider-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;cursor:pointer;display:grid;place-items:center}
+  .slider-nav button:hover{background:rgba(255,255,255,.12)}
+  .slider-nav svg{width:20px;height:20px;stroke:#fff}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+  .dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
+  .dots button.on{background:var(--gold)}
+
+  /* CTA + footer */
+  .cta-band{padding:64px 0}
+  .cta-card{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--radius);padding:38px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+  .cta-card h2{font-size:clamp(1.5rem,3vw,2rem);max-width:560px}
+  .cta-card p{color:var(--ink-2);margin-top:6px}
+  footer{background:var(--navy);color:#c3d0dd;padding:64px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:44px}
+  footer h4{color:#fff;font-size:1.05rem;margin-bottom:14px;font-family:"Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  footer a{color:#c3d0dd;text-decoration:none}
+  footer a:hover{color:var(--gold)}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  footer .brand span{color:var(--gold)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:20px 0;text-align:center;font-size:.88rem;color:#8fa3b5}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);text-decoration:none}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:1020px){
+    .pillars-grid,.areas-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:820px){
+    .links{display:none}
+    .burger{display:grid}
+    .about-grid,.faq-grid{grid-template-columns:1fr}
+    .exp-badge{right:12px}
+    .section{padding:60px 0}
+    .hero-inner{padding:64px 0 110px}
+    .topbar .hide-m{display:none}
+  }
+  @media (max-width:540px){
+    .pillars-grid,.areas-grid,.team-grid,.foot-grid{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:20px}
+    .cta-card{padding:26px}
+    .consult{padding:26px 20px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> 4th Floor, UAP Old Mutual Tower, Upper Hill, Nairobi</span>
+    <span class="tb hide-m"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mon–Fri 8:00am – 5:30pm · Sat 9:00am – 1:00pm</span>
+    <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> <a href="tel:+254140889797">+254 140 889797</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Mwangi and Wanjiku Advocates home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v18M5 21h14M12 6l-5 1 5-1 5 1M7 7l-2.5 6a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7z"/></svg></span>
+      <span><b>Mwangi &amp; Wanjiku</b><span>Advocates · Nairobi</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#about">About Us</a>
+      <a href="#practice">Practice Areas</a>
+      <a href="#team">Our Advocates</a>
+      <a href="#faq">FAQs</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold" href="#consult">Free Consultation</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About Us</a>
+    <a href="#practice">Practice Areas</a>
+    <a href="#team">Our Advocates</a>
+    <a href="#faq">FAQs</a>
+    <a href="#contact">Contact</a>
+    <a href="#consult">Free Consultation</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media"><img src="assets/hero.webp" alt="Advocates of Mwangi and Wanjiku Advocates standing in their Upper Hill office overlooking the Nairobi skyline and KICC" /></div>
+    <div class="hero-shade"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="kicker">Advocates of the High Court of Kenya</span>
+        <h1>Nairobi's trusted law firm <em>since 1998</em></h1>
+        <p class="lead">From company incorporations and land transactions to family matters and court disputes — clear advice, honest fees, and an advocate who returns your calls.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="#consult">Book a Free Consultation</a>
+          <a class="btn btn-outline" href="#practice">Explore Practice Areas</a>
+        </div>
+        <div class="hero-proof">
+          <span class="hp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span><b>27+ years</b> in practice</span></span>
+          <span class="hp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span><b>4,800+</b> matters handled</span></span>
+          <span class="hp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span><b>LSK</b> registered firm</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS (top 4 services, as in template) -->
+  <div class="pillars">
+    <div class="wrap pillars-grid">
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h.01M15 11h.01M12 11h.01"/></svg>
+        <h3>Corporate Law</h3>
+        <p>Company formation, shareholder agreements, contracts and compliance for businesses across Kenya.</p>
+        <a href="#practice">Learn more →</a>
+      </article>
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg>
+        <h3>Conveyancing &amp; Land</h3>
+        <p>Title searches, land purchases, transfers and leases — done properly, with no surprises at the registry.</p>
+        <a href="#practice">Learn more →</a>
+      </article>
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
+        <h3>Family &amp; Succession</h3>
+        <p>Wills, probate, custody and divorce handled with discretion, care and respect for your family.</p>
+        <a href="#practice">Learn more →</a>
+      </article>
+      <article class="pillar">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v18M5 21h14M7 7L4.5 13a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7zM7 7h10"/></svg>
+        <h3>Litigation &amp; Disputes</h3>
+        <p>Strong representation in the High Court, Magistrates' Courts, tribunals and arbitration.</p>
+        <a href="#practice">Learn more →</a>
+      </article>
+    </div>
+  </div>
+
+  <!-- WELCOME / ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img src="assets/about.webp" alt="An advocate at Mwangi and Wanjiku reviewing a commercial lease agreement with a client at their Nairobi office" />
+        <div class="exp-badge"><b>27+</b><span>Years of<br/>Experience</span></div>
+      </div>
+      <div class="about-copy">
+        <span class="kicker">Welcome to Mwangi &amp; Wanjiku</span>
+        <h2>A law firm Kenyans recommend to their families</h2>
+        <p>We started in 1998 with one office and a simple promise: explain the law in plain language, agree the fee before work begins, and keep the client informed at every step. Twenty-seven years on, most of our work still comes from referrals.</p>
+        <p>We act for companies, land buyers, families and individuals — in Nairobi and across Kenya — in offices at Upper Hill, a short walk from the Milimani Law Courts.</p>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Fixed-fee quote in writing before any work starts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Same-day response on WhatsApp and email</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Advocates admitted to the High Court of Kenya</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> Strict confidentiality on every matter, large or small</li>
+        </ul>
+        <div class="sign-row">
+          <a class="btn btn-navy" href="#team">Meet Our Advocates</a>
+          <div class="who"><b>Adv. James Mwangi</b><span>Managing Partner</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--gold)">Our Track Record</span>
+      <h2 style="margin-top:10px">27 years of experience in the <em>legal field in Kenya</em></h2>
+      <div class="stats-grid">
+        <div class="stat"><b><span data-count="4800">4,800</span>+</b><span>Cases &amp; Matters Done</span></div>
+        <div class="stat"><b><span data-count="3200">3,200</span>+</b><span>Happy Clients Served</span></div>
+        <div class="stat"><b><span data-count="850">850</span>+</b><span>Land Transactions Completed</span></div>
+        <div class="stat"><b><span data-count="14">14</span></b><span>Industry Awards Won</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section class="section" id="practice">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">What We Do</span>
+        <h2>Our Legal Practice Areas</h2>
+        <p>Eight departments covering the legal needs of Kenyan businesses and families. Not sure which one fits your matter? Book the free consultation and we will point you the right way.</p>
+      </div>
+      <div class="areas-grid">
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+          <h3>Corporate &amp; Commercial</h3>
+          <p>Incorporation, contracts, shareholder disputes, mergers and day-to-day company secretarial support.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></div>
+          <h3>Conveyancing &amp; Real Estate</h3>
+          <p>Land and apartment purchases, due diligence and searches, transfers, charges, leases and subdivisions.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></div>
+          <h3>Family &amp; Succession</h3>
+          <p>Wills, grants of probate, succession disputes, divorce, child custody and maintenance — handled sensitively.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v18M5 21h14M7 7L4.5 13a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7zM7 7h10"/></svg></div>
+          <h3>Litigation &amp; ADR</h3>
+          <p>Civil and commercial disputes in court, plus mediation and arbitration that settle matters faster and cheaper.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 4.5a3.2 3.2 0 0 1 0 6.3M17.8 15.3c1.5.7 2.4 2.2 2.7 4.2"/></svg></div>
+          <h3>Employment Law</h3>
+          <p>Employment contracts, workplace disputes, terminations, redundancies and representation at the Employment Court.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Criminal Defence</h3>
+          <p>Police station attendance, bail applications and firm, confidential defence at every stage of a criminal matter.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+          <h3>Immigration &amp; Citizenship</h3>
+          <p>Work permits, dependent passes, permanent residence and citizenship applications for individuals and employers.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+        <article class="area">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+          <h3>Tax &amp; Regulatory</h3>
+          <p>KRA disputes and objections, tax planning for transactions, and licensing and compliance across regulators.</p>
+          <a href="#consult">Consult us →</a>
+        </article>
+      </div>
+      <div class="fees-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <p><b>Honest fees, agreed upfront.</b> Your first 30-minute consultation is free. After that, you get a written fixed-fee quote (or a clear hourly rate where a matter can't be fixed) before any chargeable work begins — no surprise invoices. We accept M-Pesa, bank transfer and card.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + FREE CONSULTATION -->
+  <section class="section faq-sec" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:26px">
+          <span class="kicker">Good To Know</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>The questions new clients ask us most. Anything else — ask it free in the consultation.</p>
+        </div>
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">How much does the first consultation cost? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Your first consultation (up to 30 minutes, at our Upper Hill office or by video call) is completely free and without obligation. We listen to your matter, explain your options in plain language, and give you a written fee quote if you decide to proceed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What should I bring to my first meeting? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Bring your national ID and any documents connected to the matter — title deed or sale agreement for land, court papers if you've been served, contracts, or a will if it is a succession matter. Copies are fine; we will scan and return originals the same day.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How long does a land purchase take in Kenya? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">A straightforward purchase with a clean title typically completes in 60–90 days: search and due diligence (1–2 weeks), sale agreement and deposit, stamp duty and registration, then transfer. We give you a week-by-week update so you always know which stage your transaction is at.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you act for clients outside Nairobi or in the diaspora? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Yes. We regularly act for Kenyans in the diaspora buying land, handling succession, and setting up companies back home. Consultations are by video call, documents are signed electronically or by power of attorney, and you receive scanned copies of everything filed.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Will my matter stay confidential? <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a">Absolutely. Advocate–client confidentiality is a legal duty, not a courtesy. Nothing you tell us is shared outside the team handling your matter, and your file is never discussed with third parties without your written consent.</div>
+        </div>
+      </div>
+
+      <div class="consult" id="consult">
+        <h3>Get a Free Consultation</h3>
+        <p>Tell us briefly what you need help with. Submitting opens WhatsApp with your details ready to send to our office — or call us on +254 140 889797.</p>
+        <form id="consultForm" novalidate>
+          <label for="cf-name">Your full name</label>
+          <input id="cf-name" name="name" type="text" placeholder="e.g. Mary Njeri" required />
+          <label for="cf-phone">Phone / WhatsApp number</label>
+          <input id="cf-phone" name="phone" type="tel" placeholder="e.g. 0712 345 678" required />
+          <label for="cf-area">What is your matter about?</label>
+          <select id="cf-area" name="area">
+            <option>Corporate &amp; Commercial</option>
+            <option>Conveyancing &amp; Real Estate (land / property)</option>
+            <option>Family &amp; Succession (will, probate, divorce, custody)</option>
+            <option>Litigation &amp; Disputes</option>
+            <option>Employment Law</option>
+            <option>Criminal Defence</option>
+            <option>Immigration &amp; Citizenship</option>
+            <option>Tax &amp; Regulatory</option>
+            <option>Something else</option>
+          </select>
+          <label for="cf-msg">Briefly describe your matter</label>
+          <textarea id="cf-msg" name="message" rows="3" placeholder="e.g. I am buying a plot in Ruiru and need a search and sale agreement reviewed."></textarea>
+          <button class="btn btn-gold" type="submit">Send via WhatsApp →</button>
+          <p class="fine">Free 30-minute consultation · No obligation · Reply within one working day</p>
+          <div class="form-ok" id="formOk">Asante! WhatsApp should have opened with your message ready — just press send there and we will confirm your appointment.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" id="team">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">The People Behind The Name</span>
+        <h2>Our Professional Team</h2>
+        <p>Advocates of the High Court of Kenya, each leading a department of the firm.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member">
+          <img src="assets/partner-male.webp" alt="Portrait of Advocate James Mwangi, Managing Partner" />
+          <h3>Adv. James Mwangi</h3>
+          <div class="role">Managing Partner</div>
+          <p>Corporate law &amp; litigation. Admitted 1998 · LL.B University of Nairobi · Previously led dispute teams on some of Kenya's largest commercial cases.</p>
+        </article>
+        <article class="member">
+          <img src="assets/partner-female.webp" alt="Portrait of Advocate Grace Wanjiku, Senior Partner" />
+          <h3>Adv. Grace Wanjiku</h3>
+          <div class="role">Senior Partner</div>
+          <p>Family, succession &amp; conveyancing. Admitted 2004 · LL.B University of Nairobi, LL.M · Known for settling sensitive family matters out of court.</p>
+        </article>
+        <article class="member">
+          <img src="assets/pexels-female-lawyer.jpg" alt="Portrait of Advocate Faith Nekesa in advocate's robes in the firm's law library" />
+          <h3>Adv. Faith Nekesa</h3>
+          <div class="role">Litigation Associate</div>
+          <p>Civil &amp; criminal litigation. Admitted 2016 · Appears regularly at Milimani and Kibera Law Courts, and leads the firm's pro-bono clinic.</p>
+        </article>
+        <article class="member">
+          <img class="crop-hero" src="assets/hero.webp" alt="Portrait of Advocate David Otieno in the firm's Upper Hill office" />
+          <h3>Adv. David Otieno</h3>
+          <div class="role">Conveyancing Lead</div>
+          <p>Real estate &amp; commercial transactions. Admitted 2012 · Has completed 850+ land and apartment transactions across Nairobi, Kiambu and Machakos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testi" id="testimonials">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">Client Stories</span>
+        <h2>What Our Clients Say</h2>
+      </div>
+      <div class="slider" aria-live="polite">
+        <div class="slide active">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“They handled the purchase of our family land in Kitengela from search to title in seven weeks — and called me before I ever had to chase them. The fixed fee they quoted is exactly what I paid.”</blockquote>
+          <div class="who"><b>Peter Kamau</b><span>Land buyer · Kitengela</span></div>
+        </div>
+        <div class="slide">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“After my father's death, the succession process felt impossible. Grace's team explained every step, filed the grant, and got the estate distributed without a single family fight. I cannot thank them enough.”</blockquote>
+          <div class="who"><b>Ann Nyambura</b><span>Succession client · Thika</span></div>
+        </div>
+        <div class="slide">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“As a company, we moved all our contracts and compliance to Mwangi &amp; Wanjiku two years ago. Clear advice, fast turnaround, and invoices that never surprise us. That is rare in Nairobi.”</blockquote>
+          <div class="who"><b>Brian Omondi</b><span>Director, logistics company · Industrial Area</span></div>
+        </div>
+        <div class="slider-nav">
+          <button id="prevBtn" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="nextBtn" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" id="contact">
+    <div class="wrap">
+      <div class="cta-card">
+        <div>
+          <h2>Have a legal matter you keep putting off?</h2>
+          <p>The first conversation is free — and most matters are simpler than people fear.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-navy" href="#consult">Book Free Consultation</a>
+          <a class="btn" style="border-color:var(--navy);color:var(--ink)" href="tel:+254140889797">Call +254 140 889797</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:14px">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v18M5 21h14M12 6l-5 1 5-1 5 1M7 7l-2.5 6a3.5 3.5 0 0 0 5 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 5 0L17 7z"/></svg></span>
+          <span><b>Mwangi &amp; Wanjiku</b><span>Advocates · Nairobi</span></span>
+        </a>
+        <p style="margin-top:14px;max-width:300px">A full-service Kenyan law firm in Upper Hill, Nairobi — trusted by businesses and families since 1998.</p>
+      </div>
+      <div>
+        <h4>Practice Areas</h4>
+        <ul>
+          <li><a href="#practice">Corporate &amp; Commercial</a></li>
+          <li><a href="#practice">Conveyancing &amp; Real Estate</a></li>
+          <li><a href="#practice">Family &amp; Succession</a></li>
+          <li><a href="#practice">Litigation &amp; ADR</a></li>
+          <li><a href="#practice">Employment Law</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About the Firm</a></li>
+          <li><a href="#team">Our Advocates</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#consult">Free Consultation</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <ul>
+          <li>4th Floor, UAP Old Mutual Tower</li>
+          <li>Upper Hill Road, Nairobi, Kenya</li>
+          <li><a href="tel:+254140889797">+254 140 889797</a></li>
+          <li><a href="mailto:info@mwangi-wanjiku.co.ke">info@mwangi-wanjiku.co.ke</a></li>
+          <li>Mon–Fri 8:00–5:30 · Sat 9:00–1:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 Mwangi &amp; Wanjiku Advocates. Advocates of the High Court of Kenya · Law Society of Kenya registered. <span style="opacity:.75">Demo website concept — firm details are illustrative.</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/254140889797?text=Hello%20Mwangi%20%26%20Wanjiku%20Advocates%2C%20I%20would%20like%20to%20book%20a%20free%20consultation." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+<script>
+(function(){
+  // Mobile menu
+  var burger=document.getElementById('burger'), menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ menu.classList.remove('open'); }); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if(!wasOpen){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
+    });
+  });
+
+  // Animated counters
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counters=document.querySelectorAll('[data-count]');
+  function runCount(el){
+    var target=parseInt(el.getAttribute('data-count'),10);
+    if(reduce){ el.textContent=target.toLocaleString('en-KE'); return; }
+    var start=null, dur=1400;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      el.textContent=Math.floor(target*(1-Math.pow(1-p,3))).toLocaleString('en-KE');
+      if(p<1) requestAnimationFrame(step); else el.textContent=target.toLocaleString('en-KE');
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); io.unobserve(e.target); } });
+    },{threshold:.4});
+    counters.forEach(function(c){ io.observe(c); });
+  } else { counters.forEach(runCount); }
+
+  // Testimonial slider
+  var slides=document.querySelectorAll('.slide'), dotsWrap=document.getElementById('dots'), idx=0, timer=null;
+  slides.forEach(function(_,i){
+    var d=document.createElement('button');
+    d.setAttribute('aria-label','Show testimonial '+(i+1));
+    if(i===0) d.classList.add('on');
+    d.addEventListener('click',function(){ show(i); restart(); });
+    dotsWrap.appendChild(d);
+  });
+  var dots=dotsWrap.querySelectorAll('button');
+  function show(n){
+    idx=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){ s.classList.toggle('active', i===idx); });
+    dots.forEach(function(d,i){ d.classList.toggle('on', i===idx); });
+  }
+  function restart(){ if(timer) clearInterval(timer); if(!reduce) timer=setInterval(function(){ show(idx+1); },6000); }
+  document.getElementById('prevBtn').addEventListener('click',function(){ show(idx-1); restart(); });
+  document.getElementById('nextBtn').addEventListener('click',function(){ show(idx+1); restart(); });
+  restart();
+
+  // Consultation form -> WhatsApp (one-time hand-off, nothing is stored)
+  document.getElementById('consultForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('cf-name').value.trim();
+    var phone=document.getElementById('cf-phone').value.trim();
+    var area=document.getElementById('cf-area').value;
+    var msg=document.getElementById('cf-msg').value.trim();
+    if(!name || !phone){ var ok=document.getElementById('formOk'); ok.textContent='Please add your name and phone number so we can reach you, then send again.'; ok.classList.add('show'); return; }
+    var text='Hello Mwangi & Wanjiku Advocates, I would like a free consultation.\n\nName: '+name+'\nPhone: '+phone+'\nMatter: '+area+(msg ? '\nDetails: '+msg : '');
+    window.open('https://wa.me/254140889797?text='+encodeURIComponent(text),'_blank');
+    document.getElementById('formOk').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
